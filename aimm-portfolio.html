@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMM — AI Media Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#F72585; --rose:#FF6B9D; --purple:#7209B7; --violet:#9B5DE5;
+  --cyan:#4CC9F0; --gold:#F4A261; --green:#06D6A0;
+  --bg:#FFF8FE; --bg2:#F3EAFF; --card:#FFFFFF;
+  --text:#1A0A2E; --muted:#6B5B8A; --border:rgba(114,9,183,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(255,248,254,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(114,9,183,0.06);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--purple);}
+.nav-cta{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff !important;padding:0.55rem 1.3rem;border-radius:50px;font-weight:700 !important;font-size:0.82rem !important;box-shadow:0 4px 15px rgba(247,37,133,0.3);}
+
+/* HERO SLIDER */
+.hero{min-height:100vh;padding-top:70px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.slider-bg{position:absolute;inset:0;z-index:0;}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background-size:cover;background-position:center;}
+.slide.active{opacity:1;}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(247,37,133,0.6) 0%,rgba(114,9,183,0.5) 50%,rgba(76,201,240,0.35) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:3rem 5%;color:#fff;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:50px;padding:0.35rem 1.1rem;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem;backdrop-filter:blur(10px);animation:fadeUp 0.6s ease both;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:700;line-height:1.02;margin-bottom:1.2rem;animation:fadeUp 0.7s 0.1s ease both;text-shadow:0 4px 30px rgba(0,0,0,0.15);}
+.hero-sub{font-size:1.05rem;opacity:0.9;max-width:560px;margin:0 auto 1.5rem;line-height:1.75;animation:fadeUp 0.7s 0.2s ease both;}
+.hero-pills{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem;animation:fadeUp 0.7s 0.3s ease both;}
+.hero-pill{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:0.3rem 0.9rem;font-size:0.8rem;font-weight:500;backdrop-filter:blur(8px);}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s 0.4s ease both;}
+.btn-white{background:#fff;color:var(--purple);padding:0.9rem 2rem;border-radius:50px;font-size:0.95rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.15);transition:transform 0.2s,box-shadow 0.2s;}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.2);}
+.btn-outline-white{background:rgba(255,255,255,0.15);color:#fff;padding:0.9rem 2rem;border-radius:50px;font-size:0.95rem;font-weight:500;text-decoration:none;border:1.5px solid rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;backdrop-filter:blur(8px);}
+.btn-outline-white:hover{background:rgba(255,255,255,0.25);}
+.slider-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;z-index:3;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.3s;}
+.dot.active{background:#fff;width:24px;border-radius:4px;}
+
+/* STATS */
+.stats-bar{background:#fff;padding:2rem 5%;display:flex;justify-content:center;gap:0;flex-wrap:wrap;box-shadow:0 4px 30px rgba(114,9,183,0.08);border-bottom:1px solid var(--border);}
+.stat-item{text-align:center;padding:1rem 2.5rem;border-right:1px solid var(--border);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-lbl{font-size:0.72rem;color:var(--muted);font-weight:600;margin-top:0.2rem;text-transform:uppercase;letter-spacing:0.07em;}
+
+section{padding:6rem 5%;position:relative;}
+.sec-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;margin-bottom:0.6rem;color:var(--pink);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;margin-bottom:0.8rem;}
+.sec-title span{background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sec-desc{color:var(--muted);font-size:0.95rem;line-height:1.8;max-width:540px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;}
+.about-card{background:linear-gradient(135deg,#fff,var(--bg2));border:1px solid var(--border);border-radius:28px;padding:2.5rem;box-shadow:0 20px 60px rgba(114,9,183,0.08);position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));}
+.about-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:1.2rem;box-shadow:0 8px 25px rgba(247,37,133,0.3);}
+.about-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:0.3rem;}
+.about-role{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--pink);margin-bottom:1.2rem;}
+.about-text{color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem;}
+.feat-row{display:flex;align-items:center;gap:0.7rem;font-size:0.88rem;color:var(--text);margin-bottom:0.55rem;}
+.feat-ic{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#fff;flex-shrink:0;}
+.insta-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-top:2rem;}
+.ic{border-radius:16px;padding:1.2rem 1rem;text-align:center;border:1px solid var(--border);background:#fff;box-shadow:0 4px 15px rgba(114,9,183,0.06);}
+.ic .n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ic .l{font-size:0.7rem;color:var(--muted);margin-top:0.2rem;}
+
+/* SERVICES */
+.services-bg{background:linear-gradient(135deg,#FFF0FA 0%,#F0EBFF 50%,#E8F8FF 100%);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.svc-card{background:#fff;border-radius:24px;padding:2rem;border:1px solid var(--border);box-shadow:0 8px 30px rgba(114,9,183,0.06);transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(247,37,133,0.15);}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.svc-card:nth-child(1)::before{background:linear-gradient(90deg,var(--pink),var(--rose));}
+.svc-card:nth-child(2)::before{background:linear-gradient(90deg,var(--purple),var(--violet));}
+.svc-card:nth-child(3)::before{background:linear-gradient(90deg,var(--cyan),var(--green));}
+.svc-icon-wrap{width:56px;height:56px;border-radius:16px;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.svc-card:nth-child(1) .svc-icon-wrap{background:linear-gradient(135deg,rgba(247,37,133,0.12),rgba(255,107,157,0.12));}
+.svc-card:nth-child(2) .svc-icon-wrap{background:linear-gradient(135deg,rgba(114,9,183,0.12),rgba(155,93,229,0.12));}
+.svc-card:nth-child(3) .svc-icon-wrap{background:linear-gradient(135deg,rgba(76,201,240,0.12),rgba(6,214,160,0.12));}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;margin-bottom:0.5rem;}
+.svc-desc{color:var(--muted);font-size:0.85rem;line-height:1.75;margin-bottom:1.2rem;}
+.svc-list{list-style:none;}
+.svc-list li{font-size:0.84rem;padding:0.3rem 0;display:flex;gap:0.5rem;align-items:flex-start;}
+.svc-list li::before{content:'✓';color:var(--pink);font-weight:700;flex-shrink:0;}
+.svc-badge{display:inline-block;margin-top:1rem;font-size:0.72rem;font-weight:600;padding:0.25rem 0.8rem;border-radius:50px;}
+.svc-card:nth-child(1) .svc-badge{background:rgba(247,37,133,0.08);color:var(--pink);border:1px solid rgba(247,37,133,0.2);}
+.svc-card:nth-child(2) .svc-badge{background:rgba(114,9,183,0.08);color:var(--purple);border:1px solid rgba(114,9,183,0.2);}
+.svc-card:nth-child(3) .svc-badge{background:rgba(76,201,240,0.1);color:#0077A8;border:1px solid rgba(76,201,240,0.3);}
+
+/* PORTFOLIO */
+.portfolio-cats{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.pcat-btn{padding:0.5rem 1.2rem;border-radius:50px;font-size:0.83rem;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.pcat-btn:hover,.pcat-btn.active{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(247,37,133,0.3);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.port-item{border-radius:18px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:1;transition:transform 0.3s;box-shadow:0 6px 20px rgba(114,9,183,0.1);}
+.port-item:hover{transform:scale(1.03);}
+.port-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(114,9,183,0.8) 0%,rgba(247,37,133,0.4) 50%,transparent 100%);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:1rem;}
+.port-item:hover .port-overlay{opacity:1;}
+.port-label{color:#fff;font-size:0.82rem;font-weight:700;}
+.port-cat-tag{position:absolute;top:0.6rem;left:0.6rem;background:rgba(255,255,255,0.92);border-radius:50px;padding:0.2rem 0.7rem;font-size:0.68rem;font-weight:700;color:var(--purple);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,5,20,0.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:28px;overflow:hidden;max-width:920px;width:100%;max-height:93vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,0.35);animation:modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;}
+@keyframes modalIn{from{opacity:0;transform:scale(0.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{padding:2rem 2rem 1.2rem;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;position:relative;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;}
+.modal-sub{opacity:0.85;font-size:0.88rem;margin-top:0.3rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.2);border:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.modal-close:hover{background:rgba(255,255,255,0.35);}
+.modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;padding:1.5rem;}
+.modal-img-wrap{border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;}
+.modal-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.35s;}
+.modal-img-wrap:hover img{transform:scale(1.06);}
+.modal-img-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.72),transparent);color:#fff;padding:0.7rem 0.8rem;font-size:0.72rem;font-weight:600;}
+.modal-cta{padding:1.5rem 2rem 2rem;border-top:1px solid rgba(114,9,183,0.08);text-align:center;}
+.modal-cta p{color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;}
+.btn-wa-modal{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.85rem 1.8rem;border-radius:50px;font-size:0.92rem;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,0.35);transition:transform 0.2s,box-shadow 0.2s;}
+.btn-wa-modal:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,0.45);}
+
+/* PRICING */
+.pricing-bg{background:linear-gradient(135deg,#F5F0FF,#FFF0F8);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;max-width:1000px;margin-left:auto;margin-right:auto;}
+.price-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:2rem;position:relative;transition:transform 0.3s,box-shadow 0.3s;}
+.price-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(114,9,183,0.12);}
+.price-card.featured{border-color:var(--pink);box-shadow:0 10px 40px rgba(247,37,133,0.15);}
+.feat-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:0.25rem 1rem;border-radius:50px;white-space:nowrap;}
+.plan-tier{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;margin-bottom:0.7rem;}
+.plan-price{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--text);}
+.plan-price sup{font-size:1.2rem;vertical-align:top;margin-top:0.6rem;display:inline-block;}
+.plan-mo{font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem;}
+.plan-div{height:1px;background:var(--border);margin-bottom:1.5rem;}
+.plan-feat{list-style:none;margin-bottom:2rem;}
+.plan-feat li{font-size:0.85rem;color:var(--muted);padding:0.4rem 0;display:flex;gap:0.6rem;align-items:flex-start;}
+.plan-feat li strong{color:var(--text);}
+.plan-feat li::before{content:'✓';color:var(--pink);font-weight:700;flex-shrink:0;}
+.plan-btn{display:block;width:100%;text-align:center;padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.88rem;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.plan-btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.plan-btn-outline:hover{border-color:var(--purple);color:var(--purple);}
+.plan-btn-fill{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;box-shadow:0 6px 20px rgba(247,37,133,0.3);}
+.plan-btn-fill:hover{box-shadow:0 10px 30px rgba(247,37,133,0.4);transform:translateY(-1px);}
+
+/* TESTI */
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:1.8rem;box-shadow:0 6px 20px rgba(114,9,183,0.05);}
+.t-stars{color:#F4A261;font-size:1rem;margin-bottom:0.8rem;}
+.t-text{color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:1.2rem;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:0.8rem;}
+.t-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;}
+.t-name{font-weight:700;font-size:0.88rem;}
+.t-brand{font-size:0.75rem;color:var(--pink);font-weight:600;}
+
+/* WHY */
+.why-bg{background:linear-gradient(135deg,#E8F8FF,#F0EBFF,#FFF0F8);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.5rem;transition:all 0.3s;}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(114,9,183,0.1);}
+.why-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:0.8rem;}
+.why-card:nth-child(1) .why-ic{background:linear-gradient(135deg,rgba(247,37,133,0.1),rgba(255,107,157,0.1));}
+.why-card:nth-child(2) .why-ic{background:linear-gradient(135deg,rgba(76,201,240,0.1),rgba(6,214,160,0.1));}
+.why-card:nth-child(3) .why-ic{background:linear-gradient(135deg,rgba(244,162,97,0.1),rgba(247,37,133,0.1));}
+.why-card:nth-child(4) .why-ic{background:linear-gradient(135deg,rgba(114,9,183,0.1),rgba(155,93,229,0.1));}
+.why-card:nth-child(5) .why-ic{background:linear-gradient(135deg,rgba(6,214,160,0.1),rgba(76,201,240,0.1));}
+.why-card:nth-child(6) .why-ic{background:linear-gradient(135deg,rgba(155,93,229,0.1),rgba(247,37,133,0.1));}
+.why-ttl{font-weight:700;font-size:0.92rem;margin-bottom:0.4rem;}
+.why-dsc{font-size:0.8rem;color:var(--muted);line-height:1.65;}
+
+/* CONTACT */
+.contact-bg{background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 50%,#4361EE 100%);}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center;color:#fff;}
+.contact-card{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:28px;padding:3rem 2.5rem;margin-top:3rem;backdrop-filter:blur(20px);}
+.c-email{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin:1.2rem 0;word-break:break-all;}
+.c-note{font-size:0.85rem;opacity:0.75;margin-bottom:2rem;}
+.contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-wa{background:#25D366;color:#fff;padding:0.9rem 2rem;border-radius:50px;font-size:0.95rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:0.5rem;box-shadow:0 8px 25px rgba(37,211,102,0.35);transition:transform 0.2s,box-shadow 0.2s;}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(37,211,102,0.45);}
+.btn-email-w{background:rgba(255,255,255,0.15);color:#fff;padding:0.9rem 2rem;border-radius:50px;font-size:0.95rem;font-weight:500;text-decoration:none;border:1.5px solid rgba(255,255,255,0.4);transition:all 0.2s;}
+.btn-email-w:hover{background:rgba(255,255,255,0.25);}
+
+footer{background:#0D0818;color:rgba(255,255,255,0.45);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.8rem;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 6px 25px rgba(37,211,102,0.5);animation:pulse 2.5s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 6px 25px rgba(37,211,102,0.5)}50%{box-shadow:0 6px 40px rgba(37,211,102,0.8)}}
+
+@media(max-width:900px){
+  .about-grid,.services-grid,.pricing-grid,.why-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+  .modal-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-links{display:none;}
+  .stat-item{padding:1rem 1.5rem;}
+}
+@media(max-width:500px){
+  .portfolio-grid,.modal-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/918858166635" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<nav>
+  <div class="logo">AIMM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="https://wa.me/918858166635" target="_blank" class="nav-cta">💬 Free Demo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slider-bg">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=1400&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=1400&q=80')"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Artificial Intelligence Media Marketing</div>
+    <h1>We Make Brands<br>Look Irresistible</h1>
+    <p class="hero-sub">Studio-quality AI product images, authentic UGC videos & complete social media management — at a fraction of agency costs.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">📸 AI Product Images</span>
+      <span class="hero-pill">🎥 Real UGC Videos</span>
+      <span class="hero-pill">📱 Social Media</span>
+      <span class="hero-pill">⚡ 24hr Delivery</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/918858166635" target="_blank" class="btn-white">🚀 Get Free Demo</a>
+      <a href="#portfolio" class="btn-outline-white">View Our Work →</a>
+    </div>
+  </div>
+  <div class="slider-dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+    <div class="dot" onclick="goSlide(3)"></div>
+    <div class="dot" onclick="goSlide(4)"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item"><div class="stat-num">380K+</div><div class="stat-lbl">Social Reach</div></div>
+  <div class="stat-item"><div class="stat-num">50+</div><div class="stat-lbl">Brands Served</div></div>
+  <div class="stat-item"><div class="stat-num">24hr</div><div class="stat-lbl">Avg Delivery</div></div>
+  <div class="stat-item"><div class="stat-num">3×</div><div class="stat-lbl">Cheaper Than Studio</div></div>
+  <div class="stat-item"><div class="stat-num">Real</div><div class="stat-lbl">UGC Creators</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="about-card">
+        <div class="about-avatar">S</div>
+        <div class="about-name">Shivam Chauhan</div>
+        <div class="about-role">Founder — AIMM Agency</div>
+        <p class="about-text">I help brands create scroll-stopping content using AI — without spending thousands on shoots or agencies. With 380K+ social reach and real UGC creators on team, we deliver content that converts.</p>
+        <div class="feat-row"><div class="feat-ic">✓</div> Studio-quality AI product images in minutes</div>
+        <div class="feat-row"><div class="feat-ic">✓</div> Real human male & female UGC creators</div>
+        <div class="feat-row"><div class="feat-ic">✓</div> Full social media growth system</div>
+        <div class="feat-row"><div class="feat-ic">✓</div> One brand. Everything handled.</div>
+      </div>
+      <div class="insta-cards">
+        <div class="ic"><div class="n">10K+</div><div class="l">📸 Instagram</div></div>
+        <div class="ic"><div class="n">170K+</div><div class="l">📸 Instagram</div></div>
+        <div class="ic"><div class="n">200K+</div><div class="l">📸 Instagram</div></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <p class="sec-label">About AIMM</p>
+      <h2 class="sec-title">One Team.<br><span>Every Service Your Brand Needs.</span></h2>
+      <p class="sec-desc" style="margin-bottom:1.5rem">AIMM is a full-stack creative agency — AI-powered visuals, real UGC creators, and social media strategy under one roof. Built for D2C brands serious about growth.</p>
+      <p class="sec-desc">We work with brands across skincare, jewelry, fashion, food & fitness. Whether you sell on Amazon, Shopify or Instagram — we create content that makes people stop and buy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div style="text-align:center" class="reveal">
+    <p class="sec-label">What We Do</p>
+    <h2 class="sec-title">Three Pillars of <span>Brand Growth</span></h2>
+    <p class="sec-desc" style="margin:0 auto">Everything your brand needs to look professional, attract customers, and drive sales.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon-wrap">📸</div>
+      <div class="svc-name">AI Product Images</div>
+      <p class="svc-desc">Studio-quality product photography powered by AI. Delivered in hours, not weeks — at 3x less than a studio.</p>
+      <ul class="svc-list">
+        <li>White background (Amazon ready)</li>
+        <li>Lifestyle & aesthetic shots</li>
+        <li>Festival & seasonal creatives</li>
+        <li>Model-style product shots</li>
+        <li>Website banners & ad creatives</li>
+      </ul>
+      <span class="svc-badge">⚡ 24 hour delivery</span>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.15s">
+      <div class="svc-icon-wrap">🎥</div>
+      <div class="svc-name">UGC Video Creation</div>
+      <p class="svc-desc">Real human-made UGC videos — the #1 ad format that converts on Instagram, Facebook & TikTok.</p>
+      <ul class="svc-list">
+        <li>Real male & female creators</li>
+        <li>Script + shoot + edit included</li>
+        <li>Authentic product review style</li>
+        <li>Instagram Reels & Stories</li>
+        <li>Meta & Facebook Ads ready</li>
+      </ul>
+      <span class="svc-badge">⚡ 48 hour delivery</span>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.3s">
+      <div class="svc-icon-wrap">📱</div>
+      <div class="svc-name">Social Media Management</div>
+      <p class="svc-desc">Your brand's social fully managed. Strategy to posting — we grow your brand while you focus on business.</p>
+      <ul class="svc-list">
+        <li>Monthly content calendar</li>
+        <li>Reels + Posts + Captions</li>
+        <li>Hashtag & growth strategy</li>
+        <li>Scheduling & publishing</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <span class="svc-badge">📅 Monthly retainer</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal" style="margin-bottom:1.5rem">
+    <p class="sec-label">Our Work</p>
+    <h2 class="sec-title">Portfolio — <span>Click Any Category</span></h2>
+    <p class="sec-desc">Tap any category below to view 9+ professional brand images we've created.</p>
+  </div>
+  <div class="portfolio-cats reveal">
+    <button class="pcat-btn active">All</button>
+    <button class="pcat-btn" onclick="openModal('skincare')">🧴 Skincare</button>
+    <button class="pcat-btn" onclick="openModal('jewelry')">💎 Jewelry</button>
+    <button class="pcat-btn" onclick="openModal('clothing')">👗 Fashion</button>
+    <button class="pcat-btn" onclick="openModal('food')">☕ Food & Bev</button>
+    <button class="pcat-btn" onclick="openModal('fitness')">💪 Fitness</button>
+    <button class="pcat-btn" onclick="openModal('festival')">🪔 Festival</button>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="port-item" onclick="openModal('skincare')">
+      <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500&q=85" alt="Skincare">
+      <div class="port-cat-tag">Skincare</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+    <div class="port-item" onclick="openModal('jewelry')">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=85" alt="Jewelry">
+      <div class="port-cat-tag">Jewelry</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+    <div class="port-item" onclick="openModal('clothing')">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=500&q=85" alt="Fashion">
+      <div class="port-cat-tag">Fashion</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+    <div class="port-item" onclick="openModal('food')">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=85" alt="Food">
+      <div class="port-cat-tag">Food & Bev</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+    <div class="port-item" onclick="openModal('fitness')">
+      <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=85" alt="Fitness">
+      <div class="port-cat-tag">Fitness</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+    <div class="port-item" onclick="openModal('festival')">
+      <img src="https://images.unsplash.com/photo-1605979257913-1704eb7b6246?w=500&q=85" alt="Festival">
+      <div class="port-cat-tag">Festival</div>
+      <div class="port-overlay"><span class="port-label">View 9 Images →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL: SKINCARE -->
+<div class="modal-overlay" id="modal-skincare">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🧴 Skincare — AI Product Images</div>
+      <div class="modal-sub">Marble backgrounds, botanical settings, model shots & Amazon-ready white bg</div>
+      <button class="modal-close" onclick="closeModal('skincare')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=450&q=90" alt=""><div class="modal-img-caption">Marble Lifestyle Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=450&q=90" alt=""><div class="modal-img-caption">Minimalist Flat Lay</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=450&q=90" alt=""><div class="modal-img-caption">Model Application Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&q=90" alt=""><div class="modal-img-caption">White BG — Amazon Ready</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=450&q=90" alt=""><div class="modal-img-caption">Golden Hour Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=450&q=90" alt=""><div class="modal-img-caption">Pastel Flatlay</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=450&q=90" alt=""><div class="modal-img-caption">Luxury Bathroom Setting</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=450&q=90" alt=""><div class="modal-img-caption">Close Up Model Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=450&q=90" alt=""><div class="modal-img-caption">Botanical Background</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>Love these? Get 3 FREE sample images created for your brand — zero commitment!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20skincare%20AI%20product%20image%20samples%20for%20my%20brand" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: JEWELRY -->
+<div class="modal-overlay" id="modal-jewelry">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">💎 Jewelry — AI Product Images</div>
+      <div class="modal-sub">Velvet backgrounds, golden lighting, model shots & luxury editorial style</div>
+      <button class="modal-close" onclick="closeModal('jewelry')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&q=90" alt=""><div class="modal-img-caption">Gold Velvet Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=450&q=90" alt=""><div class="modal-img-caption">White BG — Amazon Ready</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=450&q=90" alt=""><div class="modal-img-caption">Model Wearing Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1573408301185-9519f94815b1?w=450&q=90" alt=""><div class="modal-img-caption">Dark Luxury Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=450&q=90" alt=""><div class="modal-img-caption">Rose Petal Setting</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=450&q=90" alt=""><div class="modal-img-caption">Marble Flatlay</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&q=90" alt=""><div class="modal-img-caption">Close Up Detail Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1588444650733-d0f3af166de5?w=450&q=90" alt=""><div class="modal-img-caption">Studio Minimal</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1586495777744-4e6232bf2f6a?w=450&q=90" alt=""><div class="modal-img-caption">Festive Gold Theme</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>Want stunning jewelry images like these? Get 3 free samples for your brand!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20jewelry%20AI%20product%20image%20samples" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CLOTHING -->
+<div class="modal-overlay" id="modal-clothing">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">👗 Fashion — AI Product Images</div>
+      <div class="modal-sub">Lifestyle editorials, model shots, street style & Amazon-ready product images</div>
+      <button class="modal-close" onclick="closeModal('clothing')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=450&q=90" alt=""><div class="modal-img-caption">Lifestyle Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=450&q=90" alt=""><div class="modal-img-caption">Outdoor Fashion Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=450&q=90" alt=""><div class="modal-img-caption">Model Full Look</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=450&q=90" alt=""><div class="modal-img-caption">Pastel Aesthetic</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=450&q=90" alt=""><div class="modal-img-caption">White BG — Amazon Ready</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=450&q=90" alt=""><div class="modal-img-caption">Hanger Display Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=450&q=90" alt=""><div class="modal-img-caption">Street Style Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=450&q=90" alt=""><div class="modal-img-caption">Studio Minimal</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&q=90" alt=""><div class="modal-img-caption">Festive Collection</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>Get professional fashion product images for your brand — 3 free samples!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20fashion%20AI%20product%20image%20samples" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FOOD -->
+<div class="modal-overlay" id="modal-food">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">☕ Food & Beverage — AI Product Images</div>
+      <div class="modal-sub">Cafe aesthetic, flat lays, luxury packaging shots & lifestyle imagery</div>
+      <button class="modal-close" onclick="closeModal('food')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=450&q=90" alt=""><div class="modal-img-caption">Cafe Aesthetic</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=450&q=90" alt=""><div class="modal-img-caption">Coffee Close Up</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=450&q=90" alt=""><div class="modal-img-caption">Premium Packaging</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=450&q=90" alt=""><div class="modal-img-caption">Ingredients Flatlay</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?w=450&q=90" alt=""><div class="modal-img-caption">Lifestyle Pour Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=450&q=90" alt=""><div class="modal-img-caption">Dessert Showcase</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=450&q=90" alt=""><div class="modal-img-caption">Brand Story Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1505935428862-770b6f24f629?w=450&q=90" alt=""><div class="modal-img-caption">White BG — Ecomm Ready</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=450&q=90" alt=""><div class="modal-img-caption">Flat Lay Editorial</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>Make your food brand look premium. Get 3 free sample images!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20food%20AI%20product%20image%20samples" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FITNESS -->
+<div class="modal-overlay" id="modal-fitness">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">💪 Fitness — AI Product Images</div>
+      <div class="modal-sub">Bold gym aesthetics, supplement shots, lifestyle & high-converting ad creatives</div>
+      <button class="modal-close" onclick="closeModal('fitness')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=450&q=90" alt=""><div class="modal-img-caption">Supplement Lifestyle</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=450&q=90" alt=""><div class="modal-img-caption">Gym Aesthetic</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=450&q=90" alt=""><div class="modal-img-caption">Bold Gym Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=450&q=90" alt=""><div class="modal-img-caption">White BG — Amazon Ready</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=450&q=90" alt=""><div class="modal-img-caption">Active Lifestyle</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=450&q=90" alt=""><div class="modal-img-caption">Equipment Editorial</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=450&q=90" alt=""><div class="modal-img-caption">Model Usage Shot</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1598971639058-a420a90c5a94?w=450&q=90" alt=""><div class="modal-img-caption">Protein Shake Pour</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=90" alt=""><div class="modal-img-caption">Dark Dramatic Ad</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>High-energy fitness content that converts. Get 3 free samples!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20fitness%20AI%20product%20image%20samples" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FESTIVAL -->
+<div class="modal-overlay" id="modal-festival">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🪔 Festival — Seasonal Creatives</div>
+      <div class="modal-sub">Diwali, Christmas, Valentine's, Holi, Eid & all major global festivals</div>
+      <button class="modal-close" onclick="closeModal('festival')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1605979257913-1704eb7b6246?w=450&q=90" alt=""><div class="modal-img-caption">Diwali Gold Theme</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=450&q=90" alt=""><div class="modal-img-caption">Christmas Red & Green</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=450&q=90" alt=""><div class="modal-img-caption">Valentine's Day Rose</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=450&q=90" alt=""><div class="modal-img-caption">New Year Celebration</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=450&q=90" alt=""><div class="modal-img-caption">Gift Packaging Special</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1520637102912-2df6bb2aec6d?w=450&q=90" alt=""><div class="modal-img-caption">Winter Collection</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=450&q=90" alt=""><div class="modal-img-caption">Summer Festive</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=450&q=90" alt=""><div class="modal-img-caption">Holi Color Splash</div></div>
+      <div class="modal-img-wrap"><img src="https://images.unsplash.com/photo-1545601445-4d6a0a3a4039?w=450&q=90" alt=""><div class="modal-img-caption">Sale Announcement</div></div>
+    </div>
+    <div class="modal-cta">
+      <p>Every festival = sales opportunity. Get free festival creatives for your brand!</p>
+      <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20free%20festival%20creative%20samples%20for%20my%20brand" target="_blank" class="btn-wa-modal">💬 Get 3 Free Samples on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-bg">
+  <div style="text-align:center" class="reveal">
+    <p class="sec-label">Transparent Pricing</p>
+    <h2 class="sec-title">Simple Plans. <span>Real Results.</span></h2>
+    <p class="sec-desc" style="margin:0 auto">No hidden fees. No long contracts. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="plan-tier">Starter</div>
+      <div class="plan-price"><sup>$</sup>119</div>
+      <div class="plan-mo">per month</div>
+      <div class="plan-div"></div>
+      <ul class="plan-feat">
+        <li><strong>20 AI Product Images</strong></li>
+        <li><strong>5 UGC Videos</strong></li>
+        <li>White bg + lifestyle shots</li>
+        <li>Instagram & Amazon ready</li>
+        <li>24–48hr delivery</li>
+        <li>1 revision round</li>
+      </ul>
+      <a href="https://wa.me/918858166635?text=Hi!%20I'm%20interested%20in%20the%20Starter%20plan%20%24119" target="_blank" class="plan-btn plan-btn-outline">Get Started</a>
+    </div>
+    <div class="price-card featured reveal" style="transition-delay:0.15s">
+      <div class="feat-badge">⭐ Most Popular</div>
+      <div class="plan-tier">Growth</div>
+      <div class="plan-price"><sup>$</sup>239</div>
+      <div class="plan-mo">per month</div>
+      <div class="plan-div"></div>
+      <ul class="plan-feat">
+        <li><strong>40 AI Product Images</strong></li>
+        <li><strong>10 UGC Videos</strong></li>
+        <li><strong>Social Media Management</strong></li>
+        <li>Monthly content calendar</li>
+        <li>Reels + Posts + Captions</li>
+        <li>Festival creatives included</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <a href="https://wa.me/918858166635?text=Hi!%20I'm%20interested%20in%20the%20Growth%20plan%20%24239" target="_blank" class="plan-btn plan-btn-fill">Get Started</a>
+    </div>
+    <div class="price-card reveal" style="transition-delay:0.3s">
+      <div class="plan-tier">Pro</div>
+      <div class="plan-price"><sup>$</sup>359</div>
+      <div class="plan-mo">per month</div>
+      <div class="plan-div"></div>
+      <ul class="plan-feat">
+        <li><strong>Unlimited Images</strong></li>
+        <li><strong>20 UGC Videos</strong></li>
+        <li><strong>Full Brand Growth System</strong></li>
+        <li>380K+ Instagram promotion</li>
+        <li>Ad campaign creatives</li>
+        <li>Dedicated account manager</li>
+        <li>Unlimited revisions</li>
+      </ul>
+      <a href="https://wa.me/918858166635?text=Hi!%20I'm%20interested%20in%20the%20Pro%20plan%20%24359" target="_blank" class="plan-btn plan-btn-outline">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div style="text-align:center" class="reveal">
+    <p class="sec-label">Client Love</p>
+    <h2 class="sec-title">What Brands <span>Say About Us</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Our product images looked incredibly professional after AIMM worked on them. Amazon sales increased noticeably within 2 weeks. The AI images honestly look better than our old studio shoots!"</p>
+      <div class="t-author"><div class="t-av">R</div><div><div class="t-name">Riya Sharma</div><div class="t-brand">Skincare Brand — India</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.15s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Super professional and blazing fast. They delivered 20 images in a single day. The UGC videos got much better engagement than our regular content. Highly recommended!"</p>
+      <div class="t-author"><div class="t-av">A</div><div><div class="t-name">Aman Verma</div><div class="t-brand">Clothing Brand — Delhi</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.3s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"We used to spend $200 per photo shoot. With AIMM, we get better quality at a fraction of the cost. Best investment we made for our jewelry brand this year — full stop."</p>
+      <div class="t-author"><div class="t-av">N</div><div><div class="t-name">Neha Gupta</div><div class="t-brand">Jewelry Brand — Mumbai</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.45s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"The UGC videos worked incredibly for our Meta ads. Our ROAS jumped from 1.2x to 3.8x after switching to AIMM content. These guys genuinely understand what converts!"</p>
+      <div class="t-author"><div class="t-av">R</div><div><div class="t-name">Rahul Singh</div><div class="t-brand">Fitness Supplement — Bangalore</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-bg">
+  <div style="text-align:center" class="reveal">
+    <p class="sec-label">Why AIMM</p>
+    <h2 class="sec-title">The Smarter Choice for <span>Growing Brands</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-ic">💰</div><div class="why-ttl">3× Cheaper Than Agencies</div><div class="why-dsc">Studio-quality results at 1/3rd the cost of traditional photography studios and marketing agencies.</div></div>
+    <div class="why-card reveal" style="transition-delay:0.1s"><div class="why-ic">⚡</div><div class="why-ttl">Lightning Fast Delivery</div><div class="why-dsc">Product images in 24 hours. UGC videos in 48 hours. No waiting weeks for a scheduled shoot.</div></div>
+    <div class="why-card reveal" style="transition-delay:0.2s"><div class="why-ic">🎭</div><div class="why-ttl">Real Human UGC Creators</div><div class="why-dsc">Real male and female creators who make authentic product review videos that convert at scale.</div></div>
+    <div class="why-card reveal" style="transition-delay:0.3s"><div class="why-ic">📊</div><div class="why-ttl">380K+ Social Reach</div><div class="why-dsc">Three active Instagram accounts with 380K+ combined followers for organic brand exposure.</div></div>
+    <div class="why-card reveal" style="transition-delay:0.4s"><div class="why-ic">🎯</div><div class="why-ttl">One Stop Solution</div><div class="why-dsc">Images, videos, social media — everything handled by one team on one invoice. Zero hassle.</div></div>
+    <div class="why-card reveal" style="transition-delay:0.5s"><div class="why-ic">🚀</div><div class="why-ttl">Growth Focused Always</div><div class="why-dsc">We don't just create content — we engineer it to grow your brand and drive measurable sales.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="sec-label" style="color:rgba(255,255,255,0.7)">Work With Us</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:1rem;">Ready to <span style="text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4)">Grow Your Brand?</span></h2>
+      <p style="color:rgba(255,255,255,0.82);font-size:0.95rem;line-height:1.8;max-width:480px;margin:0 auto">Get a free demo — we'll create 3 sample images for your product at zero cost. No commitment. No credit card.</p>
+    </div>
+    <div class="contact-card reveal">
+      <p style="color:rgba(255,255,255,0.78);font-size:0.9rem;margin-bottom:0.8rem">Message us — we respond within 2 hours</p>
+      <div class="c-email">chauhanshivam5794@gmail.com</div>
+      <p class="c-note">📱 WhatsApp: +91 88581 66635 &nbsp;|&nbsp; ⚡ Response under 2 hours</p>
+      <div class="contact-btns">
+        <a href="https://wa.me/918858166635?text=Hi%20AIMM!%20I%20want%20a%20free%20demo%20for%20my%20brand" target="_blank" class="btn-wa">💬 WhatsApp Now</a>
+        <a href="mailto:chauhanshivam5794@gmail.com" class="btn-email-w">📩 Send Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">AIMM</div>
+  <div>© 2026 AIMM Agency. All rights reserved.</div>
+  <div>Shivam Chauhan &nbsp;|&nbsp; +91 88581 66635</div>
+</footer>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+function goSlide(n){slides[cur].classList.remove('active');dots[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');dots[cur].classList.add('active');}
+setInterval(()=>{goSlide((cur+1)%slides.length);},4200);
+
+function openModal(cat){document.getElementById('modal-'+cat).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(cat){document.getElementById('modal-'+cat).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',function(e){if(e.target===this){this.classList.remove('open');document.body.style.overflow='';}});});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
